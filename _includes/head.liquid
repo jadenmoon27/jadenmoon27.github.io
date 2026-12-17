@@ -1,6 +1,17 @@
 <!-- Metadata, OpenGraph and Schema.org -->
 {% include metadata.liquid %}
 
+{% if page.paper_key %}
+  {% assign paper = site.data.cv.cv.sections.Publications | where: 'key', page.paper_key | first %}
+  <meta name="citation_title" content="{{ paper.title | escape }}">
+  {% for author in page.paper_authors %}
+    <meta name="citation_author" content="{{ author | escape }}">
+  {% endfor %}
+  <meta name="citation_publication_date" content="{{ page.paper_date }}">
+  <meta name="citation_arxiv_id" content="{{ page.arxiv_id }}">
+  <meta name="citation_pdf_url" content="{{ site.data.paper_links[page.paper_key].pdf }}">
+{% endif %}
+
 <!-- Security: Content Security Policy -->
 <!-- Permissive CSP suitable for academic websites. Allows external images, videos, and common embed services. -->
 <!-- To customize for your needs, see: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
@@ -30,6 +41,8 @@
 {% endif %}
 
 <!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link defer rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
 <link defer rel="stylesheet" href="{{ '/assets/css/scholar-icons.css' | relative_url | bust_file_cache }}">
 <link

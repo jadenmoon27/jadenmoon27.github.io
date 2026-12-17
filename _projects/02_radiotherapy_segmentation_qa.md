@@ -22,7 +22,7 @@ card_index: "03"
 
 ## Summer research at Mayo Clinic
 
-From June to August 2026, I worked with Dr. Wei Liu as a Summer Undergraduate Research Fellow at Mayo Clinic Comprehensive Cancer Center. I built evaluation pipelines for automatically generated organ outlines, keeping patients separate across training and testing.
+From June to August 2026, I worked with [Dr. Wei Liu](https://www.mayo.edu/research/faculty/liu-wei-ph-d/bio-20035095) as a Summer Undergraduate Research Fellow at Mayo Clinic Comprehensive Cancer Center. I built evaluation pipelines for automatically generated organ outlines, keeping patients separate across training and testing.
 
 ## Follow-up studies
 

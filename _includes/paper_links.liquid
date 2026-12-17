@@ -18,5 +18,20 @@
         {{- links.secondary -}}
       </a>
     {% endif %}
+    {% if links.project_url and page.collection != 'projects' %}
+      <a href="{{ links.project_url | relative_url }}" aria-label="Project page for {{ links.short_title | escape }}">Project page</a>
+    {% endif %}
+    {% if page.permalink == '/publications/' %}
+      {% capture bib %}{% bibliography --group_by none --template bib_export --query @*[key={{include.key}}] %}{% endcapture %}
+      {% assign bib = bib | strip_html | strip %}
+      {% if bib != empty %}
+        <a
+          href="data:application/x-bibtex;charset=utf-8,{{ bib | url_encode | replace: '+', '%20' }}"
+          download="{{ include.key }}.bib"
+          aria-label="Download BibTeX for {{ links.short_title | escape }}"
+          >BibTeX</a
+        >
+      {% endif %}
+    {% endif %}
   </p>
 {% endif %}

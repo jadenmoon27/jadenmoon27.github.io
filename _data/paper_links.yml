@@ -1,11 +1,13 @@
 # Primary URLs and publication details live in cv.sections.Publications, keyed by BibTeX ID.
 moon2026qualityaware:
+  project_url: /projects/01_reliable_multimodal_fusion/
   label: Paper
   short_title: Quality-aware fusion
   secondary: Code
   url: https://github.com/jadenmoon27/quality-aware-fusion-diagnostic
 
 moon2026reliagate:
+  project_url: /projects/02_reliagate/
   label: Paper
   short_title: ReliaGate
   secondary: Code
@@ -25,9 +27,11 @@ moon2026averaging:
   pdf: https://arxiv.org/pdf/2612.18566
 
 moon2026medgemma:
+  project_url: /projects/02_radiotherapy_segmentation_qa/#ranking-organ-outlines-with-medgemma
   label: Preprint
   short_title: MedGemma contour ranking
 
 moon2026selectivereview:
+  project_url: /projects/02_radiotherapy_segmentation_qa/#identifying-cases-that-need-review
   label: Preprint
   short_title: Selective-review coverage

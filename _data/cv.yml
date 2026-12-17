@@ -102,7 +102,7 @@ cv:
             probability of joint success remained uncertain.
           - >-
             **Heart-rate estimation (AID-HR).** On held-out MAIBO participants, the adaptive router reduced error
-            relative to averaging, but fixed fusion reduced it slightly more. A policy selected on training data reduced
+            relative to averaging. The direct comparison with fixed fusion was inconclusive. A policy selected on training data reduced
             mean absolute error by 0.135 beats per minute relative to the router.
 
       - company: Mayo Clinic Comprehensive Cancer Center

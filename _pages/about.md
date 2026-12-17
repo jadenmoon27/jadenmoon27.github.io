@@ -9,75 +9,72 @@ description: Jaden Moon studies reliable multimodal learning for wearable sensin
 
 <div class="jm-shell">
   <section class="jm-hero" aria-labelledby="jm-home-title">
-    <div class="jm-hero-copy">
-      <p class="jm-eyebrow">Dartmouth College · Computer Science</p>
-      <h1 id="jm-home-title">Jaden Moon</h1>
-      <p class="jm-lede">
-        I study reliable multimodal learning in wearable sensing and medical imaging. I ask which measurements drive a model’s predictions and when it should report a result, abstain, or collect more data.
-      </p>
-      <p class="jm-bio">
-        I’m a Dartmouth senior working with <a href="https://web.cs.dartmouth.edu/people/andrew-thomas-campbell">Prof. Andrew T. Campbell</a> in the HealthX Lab.
-        In summer 2026, I studied <a href="{{ '/research/#radiotherapy' | relative_url }}">radiotherapy contour evaluation</a> with Dr. Wei Liu at Mayo Clinic.
-      </p>
-      <p class="jm-bio">I’ve applied to PhD programs in computer science for Fall 2027.</p>
-
-      <div class="jm-actions">
-        <a class="jm-btn jm-btn-primary" href="{{ '/research/' | relative_url }}">Research</a>
-        <a class="jm-btn" href="{{ '/publications/' | relative_url }}">Publications</a>
-        <a class="jm-btn" href="{{ '/cv/' | relative_url }}">CV</a>
+    <div class="jm-intro">
+      <div class="jm-identity">
+        <p class="jm-eyebrow">Dartmouth College<span class="jm-separator"> · </span><span class="jm-field">Computer Science</span></p>
+        <h1 id="jm-home-title">Jaden Moon</h1>
       </div>
-      <div class="jm-socials">
-        <a href="mailto:{{ site.data.socials.email }}">Email</a>
-        <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en">Google Scholar</a>
-        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
-        <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
+      <div class="jm-hero-copy">
+        <p class="jm-lede">I study reliable multimodal learning in wearable sensing and medical imaging. Which measurements drive a model’s predictions, and when is another measurement worth collecting?</p>
+        <p class="jm-bio">I’m a senior working with <a href="https://faculty-directory.dartmouth.edu/andrew-thomas-campbell">Prof. Andrew T. Campbell</a> in Dartmouth’s HealthX Lab. At Mayo Clinic, I evaluated <a href="{{ '/research/#radiotherapy' | relative_url }}">radiotherapy contours</a> with <a href="https://www.mayo.edu/research/faculty/liu-wei-ph-d/bio-20035095">Dr. Wei Liu</a>.</p>
+        <p class="jm-bio" id="current-work-title">My honors thesis, <a href="{{ '/research/#sensorassess' | relative_url }}">SensorAssess</a>, tests whether heart rate and step counts help predict survey responses beyond question text and data availability.</p>
+        <p class="jm-bio jm-status">I’ve applied to PhD programs in computer science for Fall 2027.</p>
+        <div class="jm-socials">
+          <a class="jm-btn jm-btn-primary" href="{{ site.data.socials.cv_pdf | relative_url }}" target="_blank" rel="noopener noreferrer" aria-label="Open Jaden Moon’s CV (PDF)">CV (PDF)</a>
+          <a href="mailto:{{ site.data.socials.email }}">Email</a>
+          <a href="https://scholar.google.com/citations?user={{ site.data.socials.scholar_userid }}&amp;hl=en" aria-label="Google Scholar"><span class="jm-network">Google&nbsp;</span>Scholar</a>
+          <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+          <a href="https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}">LinkedIn</a>
+        </div>
       </div>
     </div>
-    <div class="jm-portrait-wrap">
-      <img class="jm-portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Jaden Moon" width="500" height="625">
+    <div class="jm-profile">
+      <picture class="jm-portrait-wrap">
+        {% if site.imagemagick.enabled %}
+          <source type="image/webp" srcset="{{ '/assets/img/prof_pic-480.webp' | relative_url }} 480w, {{ '/assets/img/prof_pic-800.webp' | relative_url }} 800w" sizes="(max-width: 760px) 116px, 244px">
+        {% endif %}
+        <img class="jm-portrait" src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Jaden Moon" width="500" height="625" fetchpriority="high">
+      </picture>
+      <p class="jm-honor"><strong>Honorable Mention</strong> <span>2026–2027 CRA Outstanding Undergraduate Researcher Award</span></p>
     </div>
-
-  </section>
-
-  <section class="jm-section" aria-labelledby="current-work-title">
-    <div class="jm-section-heading"><h2 id="current-work-title">Current research</h2></div>
-    <article class="jm-entry">
-      <div class="jm-entry-meta">Honors thesis · In progress</div>
-      <div>
-        <h3>SensorAssess</h3>
-        <p>Can a model predict how someone will answer a survey just from the question and the times when sensor data are available? I built SensorAssess to test what heart rate and step counts add. I’m also interested in how a model could decide whether another measurement is worth collecting before it sees the result.</p>
-        <p class="jm-links"><a href="{{ '/research/#sensorassess' | relative_url }}">Thesis overview</a></p>
-      </div>
-    </article>
-    <p class="jm-honor"><strong>Honorable Mention</strong> · 2026–2027 CRA Outstanding Undergraduate Researcher Award</p>
   </section>
 
   <section class="jm-section" aria-labelledby="selected-work-title">
-    <div class="jm-section-heading"><h2 id="selected-work-title">Selected work</h2></div>
+    <div class="jm-section-heading">
+      <h2 id="selected-work-title">Selected work</h2>
+      <a class="jm-index-link" href="{{ '/publications/' | relative_url }}">All publications and preprints</a>
+    </div>
+    <article class="jm-entry">
+      <div class="jm-entry-meta">UbiComp Companion 2026 · WellComp</div>
+      <div>
+        <h3>When should a wearable report a stress prediction?</h3>
+        <p>On UBFC-Phys, ReliaGate reported <strong>187 more predictions with 11 fewer errors</strong> when I added distances to training examples. On WESAD, pooled error fell while median error rose among participants who received predictions.</p>
+        {% include paper_links.liquid key="moon2026reliagate" %}
+      </div>
+    </article>
     <article class="jm-entry">
       <div class="jm-entry-meta">INTERSPEECH 2026</div>
       <div>
-        <h3>Quality-aware fusion</h3>
-        <p>Shuffling signal quality scores barely changed balanced accuracy on two datasets.</p>
+        <h3>Do multimodal models use signal quality scores?</h3>
+        <p>I shuffled quality scores across test examples. Balanced accuracy barely changed on StressID and CMU-MOSEI. On StressID, accuracy fell when I shuffled control scores that identified the correct predictor.</p>
         {% include paper_links.liquid key="moon2026qualityaware" %}
       </div>
     </article>
     <article class="jm-entry">
-      <div class="jm-entry-meta">UbiComp Companion 2026 · WellComp</div>
+      <div class="jm-entry-meta">Preprint · Under review at IEEE ISBI 2027</div>
       <div>
-        <h3>ReliaGate</h3>
-        <p>On UBFC-Phys, ReliaGate reported more stress predictions at a lower error rate. On WESAD, pooled error fell while median error rose among participants who received predictions.</p>
-        {% include paper_links.liquid key="moon2026reliagate" %}
+        <h3>Can a radiotherapy contour pass without enough data?</h3>
+        <p>In a test on perturbed OpenKBP contours, missing measurements let <strong>544 cases pass without evaluation</strong>. An eligibility check sent all 544 to review and preserved all 1,034 passes with sufficient data.</p>
+        {% include paper_links.liquid key="moon2026selectivereview" %}
       </div>
     </article>
     <article class="jm-entry">
       <div class="jm-entry-meta">December 2026 preprint</div>
       <div>
-        <h3>AID-HR</h3>
-        <p>An adaptive heart-rate estimator beat averaging, but a fixed combination of the signals did slightly better.</p>
+        <h3>Does adaptive routing improve heart-rate estimates?</h3>
+        <p>On MAIBO, the router beat simple averaging. A direct comparison with fixed fusion was inconclusive. A policy selected on training data reduced mean absolute error by 0.135 beats per minute relative to the router.</p>
         {% include paper_links.liquid key="moon2026averaging" %}
       </div>
     </article>
-    <p class="jm-links"><a href="{{ '/publications/' | relative_url }}">All publications and preprints</a></p>
   </section>
 </div>
