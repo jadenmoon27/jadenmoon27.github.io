@@ -41,7 +41,7 @@ ninja.data = [{
           description: "The WellComp Workshop at UbiComp/ISWC 2026 accepted Jaden Moon’s paper on selective reporting for wearable stress prediction.",
           section: "News",},{id: "projects-reliable-multimodal-fusion",
           title: 'Reliable Multimodal Fusion',
-          description: "How much does shuffling signal quality scores change balanced accuracy on StressID and CMU-MOSEI?",
+          description: "Do models rely on signal quality scores when they combine information from multiple sources?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/01_reliable_multimodal_fusion/";
             },},{id: "projects-radiotherapy-segmentation-quality-assurance",
