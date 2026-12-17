@@ -48,7 +48,7 @@ description: Jaden Moon studies reliable multimodal learning for wearable sensin
       <div class="jm-entry-meta">UbiComp Companion 2026 · WellComp</div>
       <div>
         <h3>When should a wearable report a stress prediction?</h3>
-        <p>On UBFC-Phys, ReliaGate reported <strong>187 more predictions with 11 fewer errors</strong> when I added distances to training examples. On WESAD, pooled error fell while median error rose among participants who received predictions.</p>
+        <p>On UBFC-Phys, accounting for how closely each example resembled the training data allowed ReliaGate to report <strong>187 more predictions with 11 fewer errors</strong>. On WESAD, the overall error rate fell, but the median error rate rose among participants who received predictions.</p>
         {% include paper_links.liquid key="moon2026reliagate" %}
       </div>
     </article>
@@ -56,15 +56,15 @@ description: Jaden Moon studies reliable multimodal learning for wearable sensin
       <div class="jm-entry-meta">INTERSPEECH 2026</div>
       <div>
         <h3>Do multimodal models use signal quality scores?</h3>
-        <p>I shuffled quality scores across test examples. Balanced accuracy barely changed on StressID and CMU-MOSEI. On StressID, accuracy fell when I shuffled control scores that identified the correct predictor.</p>
+        <p>I shuffled signal quality scores across test examples. Balanced accuracy barely changed on either StressID or CMU-MOSEI. On StressID, accuracy did fall when I shuffled scores designed to identify which predictor was correct.</p>
         {% include paper_links.liquid key="moon2026qualityaware" %}
       </div>
     </article>
     <article class="jm-entry">
       <div class="jm-entry-meta">Preprint · Under review at IEEE ISBI 2027</div>
       <div>
-        <h3>Can a radiotherapy contour pass without enough data?</h3>
-        <p>In a test on perturbed OpenKBP contours, missing measurements let <strong>544 cases pass without evaluation</strong>. An eligibility check sent all 544 to review and preserved all 1,034 passes with sufficient data.</p>
+        <h3>Can an organ outline pass a check without enough data?</h3>
+        <p>In a test on deliberately altered OpenKBP organ outlines, missing measurements let <strong>544 cases pass without evaluation</strong>. Checking for missing data first sent all 544 for review and preserved all 1,034 passes with sufficient data.</p>
         {% include paper_links.liquid key="moon2026selectivereview" %}
       </div>
     </article>
@@ -72,7 +72,7 @@ description: Jaden Moon studies reliable multimodal learning for wearable sensin
       <div class="jm-entry-meta">December 2026 preprint</div>
       <div>
         <h3>Does adaptive routing improve heart-rate estimates?</h3>
-        <p>On MAIBO, the router beat simple averaging. A direct comparison with fixed fusion was inconclusive. A policy selected on training data reduced mean absolute error by 0.135 beats per minute relative to the router.</p>
+        <p>On MAIBO, a router that chose an estimate for each time segment beat simple averaging. Its comparison with a single model combining both sensors was inconclusive. A separate policy selected on training data reduced mean absolute error by 0.135 beats per minute relative to the router.</p>
         {% include paper_links.liquid key="moon2026averaging" %}
       </div>
     </article>

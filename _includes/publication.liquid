@@ -10,5 +10,7 @@
     <a href="{{ work.url | escape }}">{{ work.title | escape }}</a>
   </h3>
   <p>{{ work.summary | escape | replace_first: 'Jaden Moon', '<strong>Jaden Moon</strong>' }}</p>
-  {% include paper_links.liquid key=work.key %}
+  {% unless page.project_paper == work.key %}
+    {% include paper_links.liquid key=work.key %}
+  {% endunless %}
 </article>

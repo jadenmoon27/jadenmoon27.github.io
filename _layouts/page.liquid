@@ -11,7 +11,19 @@ layout: default
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">{{ page.title }}</h1>
-    <p class="post-description">{{ page.description }}</p>
+    {% if page.project_paper %}
+      {% include paper_links.liquid key=page.project_paper %}
+    {% elsif page.project_preprints %}
+      <p class="jm-links">
+        {% for preprint in page.project_preprints %}
+          {% assign paper = site.data.cv.cv.sections.Publications | where: 'key', preprint.key | first %}
+          {% if paper %}
+            <a href="{{ paper.url | escape }}">{{ preprint.label | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </p>
+    {% endif %}
+    <p class="post-description{% if page.project_paper or page.project_preprints %} mt-2{% endif %}">{{ page.description }}</p>
   </header>
 
   <article>

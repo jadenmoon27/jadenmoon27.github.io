@@ -6,6 +6,11 @@ description: Two studies using public datasets examine how to rank organ outline
 importance: 3
 category: research
 related_publications: false
+project_preprints:
+  - key: moon2026medgemma
+    label: MedGemma preprint
+  - key: moon2026selectivereview
+    label: Selective review preprint
 status: Two preprints under review
 venue: IEEE ISBI 2027
 status_kind: preprint
@@ -32,7 +37,7 @@ I worked with Caiwen Jiang, Songlin Zhao, and Dr. Liu on two follow-up studies u
 
 **Preprint · Under review at IEEE ISBI 2027**
 
-On held-out HaN-Seg patients, predictors using MedGemma’s final hidden states ranked contours better than those using output probabilities. Without retraining, earlier visual features transferred better than the final states to 120 SegRap2023 patients. Structured image features remained competitive.
+We tested which information from MedGemma best predicted how closely organ outlines matched a reference. For HaN-Seg patients held out of training, the model’s final hidden states gave better rankings than its output probabilities. When we tested the same predictors on 120 SegRap2023 patients without retraining, features from earlier visual layers worked better than the final states. Structured image features remained competitive.
 
 {% include paper_links.liquid key="moon2026medgemma" %}
 
@@ -40,7 +45,7 @@ On held-out HaN-Seg patients, predictors using MedGemma’s final hidden states 
 
 **Preprint · Under review at IEEE ISBI 2027**
 
-Missing measurements could let a contour pass without evaluation. On held-out OpenKBP perturbations, an eligibility check routed all 544 such cases to review and preserved all 1,034 evaluable passes. Scores and the threshold stayed fixed.
+We deliberately altered organ outlines from OpenKBP to test an automated check. Some outlines passed even though missing measurements prevented evaluation. We added a rule to check for those measurements first. In the test set, it sent all 544 unevaluated cases for review and preserved all 1,034 passes with sufficient data. The scores and threshold stayed fixed.
 
 {% include paper_links.liquid key="moon2026selectivereview" %}
 

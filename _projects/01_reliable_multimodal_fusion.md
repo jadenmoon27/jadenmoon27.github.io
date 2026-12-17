@@ -2,10 +2,11 @@
 layout: page
 title: Reliable Multimodal Fusion
 card_title: Quality-aware fusion
-description: How much does shuffling signal quality scores change balanced accuracy on StressID and CMU-MOSEI?
+description: Do models rely on signal quality scores when they combine information from multiple sources?
 importance: 1
 category: research
 related_publications: true
+project_paper: moon2026qualityaware
 status: Published
 venue: INTERSPEECH 2026
 status_kind: published
@@ -28,23 +29,23 @@ card_index: "01"
 
 ## Research question
 
-A fusion model can use signal quality scores to decide how much weight to give each sensor. Would its accuracy change if each example received another example’s scores?
+A model can use signal quality scores to give a noisy sensor less weight. If it relies on those scores, what happens when the scores no longer match the examples?
 
 ## Approach
 
-I kept the trained models and their inputs fixed and shuffled quality scores across fully observed test examples. This preserved the distribution of scores while breaking the link between each score and its original example.
+I kept the trained models and their other inputs fixed, then shuffled quality scores across test examples with all inputs present. This preserved the distribution of scores while breaking the link between each score and its original example.
 
 I ran the test 25 times per dataset, holding out participants on StressID and videos on CMU-MOSEI.
 
 ## Outcome
 
-Balanced accuracy barely changed on either dataset. Individual predictions could still have changed if gains on some examples offset losses on others.
+Balanced accuracy barely changed on either dataset. Individual predictions could still change if gains on some examples offset losses on others.
 
 On StressID, I also tested control scores designed to identify the correct predictor. Shuffling those scores reduced accuracy, showing that the test could detect reliance on an informative signal in that setting.
 
 ## My contribution
 
-I led the study design, implementation, evaluation, and first-author writing. The paper appeared in the proceedings of INTERSPEECH 2026, pp. 3842–3846 {% cite moon2026qualityaware %}.
+I designed the study, implemented the tests, analyzed the results and led the writing. The paper appeared in the proceedings of INTERSPEECH 2026, pp. 3842–3846 {% cite moon2026qualityaware %}.
 
 ## Paper and code
 

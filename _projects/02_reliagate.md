@@ -5,6 +5,7 @@ description: When should a wearable device report a stress prediction?
 importance: 2
 category: research
 related_publications: true
+project_paper: moon2026reliagate
 status: Published
 venue: UbiComp Companion 2026 (WellComp Workshop)
 status_kind: published
@@ -33,22 +34,22 @@ A stress model may be accurate on average yet make frequent errors for particula
 
 ## Method
 
-I compared two versions of the gate. Both used model confidence, signal quality, and agreement between sensors. One also used distances to training embeddings to measure how closely each example resembled the training data.
+I compared two versions of ReliaGate. Both used model confidence, signal quality and agreement between sensors. One also measured how closely each example resembled the training data. To calculate that similarity, I measured distances between the representations the model learned for each example.
 
-I evaluated the gates on WESAD, UBFC-Phys, EmpaticaE4Stress, and PhysioNetE4, keeping participants separate across training and testing.
+I tested both versions on WESAD, UBFC-Phys, EmpaticaE4Stress and PhysioNetE4. In each evaluation, I kept participants separate across training and testing.
 
 ## Evaluation
 
-On UBFC-Phys, adding distances increased the share of predictions reported by **10.1 percentage points** and reduced the error rate among reported predictions by **5.6 percentage points**.
+On UBFC-Phys, the version that considered similarity to the training data reported 1,244 predictions with 318 errors. The other reported 1,057 with 329 errors. The share of predictions reported rose by **10.1 percentage points**, and the error rate among reported predictions fell by **5.6 percentage points**.
 
-On WESAD, pooled error fell while the median error rate rose among participants who received predictions. The two measures give different weight to participants who receive many predictions.
+On WESAD, the overall error rate fell, but the median error rate rose among participants who received predictions. The overall rate gives more weight to people who receive more predictions. The median counts each person once.
 
 ## Status and contribution
 
-I led the method development, implementation, evaluation, and first-author writing. The WellComp Workshop paper appeared in UbiComp Companion 2026 {% cite moon2026reliagate %}.
+I developed and implemented ReliaGate, evaluated it and led the writing. The WellComp Workshop paper appeared in UbiComp Companion 2026 {% cite moon2026reliagate %}.
 
 ## Paper and reproducibility artifacts
 
-The aggregate-only release lets readers check the reported results and trace how they were produced. It excludes raw wearable signals, participant identifiers, per-window predictions, embeddings, and model checkpoints.
+The public repository includes summary results and code for checking them. It excludes raw signals, participant identifiers, individual predictions, learned representations and model checkpoints.
 
 [Back to Research]({{ '/research/' | relative_url }})
