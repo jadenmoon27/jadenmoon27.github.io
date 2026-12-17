@@ -11,62 +11,57 @@ ninja.data = [{
     },
   },{id: "nav-research",
           title: "Research",
-          description: "Research on reliable multimodal and time-series learning, selective prediction, and evaluation under task and observation shift.",
+          description: "When is another measurement worth collecting? Jaden Moon studies how heart rate and step counts help predict survey responses in SensorAssess.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/research/";
           },
         },{id: "nav-publications",
           title: "Publications",
-          description: "Publications and manuscripts, with status and artifacts labeled explicitly.",
+          description: "Peer-reviewed publications, a non-archival workshop poster and preprints by Jaden Moon on wearable sensing and medical imaging.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "Jaden Moon research CV.",
+          description: "Curriculum vitae of Jaden (Minjae) Moon, Dartmouth College, B.A. in Computer Science expected June 2027.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "books-the-godfather",
-          title: 'The Godfather',
-          description: "",
-          section: "Books",handler: () => {
-              window.location.href = "/books/the_godfather/";
-            },},{id: "news-my-first-author-paper-when-does-quality-aware-multimodal-fusion-matter-was-accepted-to-interspeech-2026",
-          title: 'My first-author paper, “When Does Quality-Aware Multimodal Fusion Matter?”, was accepted to INTERSPEECH...',
-          description: "",
-          section: "News",},{id: "news-i-started-the-mayo-clinic-summer-undergraduate-research-fellowship-working-with-prof-wei-liu-on-reliable-ai-for-radiation-oncology",
-          title: 'I started the Mayo Clinic Summer Undergraduate Research Fellowship, working with Prof. Wei...',
-          description: "",
-          section: "News",},{id: "news-my-first-author-paper-reliagate-reliability-routing-for-low-stakes-wearable-stress-prediction-was-accepted-to-wellcomp-2026-an-ubicomp-iswc-2026-workshop",
-          title: 'My first-author paper, “ReliaGate: Reliability Routing for Low-Stakes Wearable Stress Prediction,” was accepted...',
-          description: "",
+        },{id: "news-interspeech-2026-accepted-my-first-author-paper-when-does-quality-aware-multimodal-fusion-matter",
+          title: 'INTERSPEECH 2026 accepted my first-author paper, “When Does Quality-Aware Multimodal Fusion Matter?”.',
+          description: "INTERSPEECH accepted Jaden Moon’s paper on how multimodal fusion models use signal quality scores.",
+          section: "News",},{id: "news-i-started-my-summer-undergraduate-research-fellowship-at-mayo-clinic-working-with-dr-wei-liu-on-radiotherapy-contour-evaluation",
+          title: 'I started my Summer Undergraduate Research Fellowship at Mayo Clinic, working with Dr....',
+          description: "Jaden Moon began a Summer Undergraduate Research Fellowship in radiotherapy contour evaluation at Mayo Clinic.",
+          section: "News",},{id: "news-wellcomp-a-workshop-at-ubicomp-iswc-2026-accepted-my-first-author-paper-reliagate-reliability-routing-for-low-stakes-wearable-stress-prediction",
+          title: 'WellComp, a workshop at UbiComp/ISWC 2026, accepted my first-author paper, “ReliaGate: Reliability Routing...',
+          description: "The WellComp Workshop at UbiComp/ISWC 2026 accepted Jaden Moon’s paper on selective reporting for wearable stress prediction.",
           section: "News",},{id: "projects-reliable-multimodal-fusion",
           title: 'Reliable Multimodal Fusion',
-          description: "Diagnosing whether quality signals actually change multimodal decisions.",
+          description: "How much does shuffling signal quality scores change balanced accuracy on StressID and CMU-MOSEI?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/01_reliable_multimodal_fusion/";
             },},{id: "projects-radiotherapy-segmentation-quality-assurance",
           title: 'Radiotherapy Segmentation Quality Assurance',
-          description: "Selective review of head-and-neck autosegmentation under asymmetric clinical risk.",
+          description: "Two studies using public datasets examine how to rank organ outlines and identify cases that require review.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/02_radiotherapy_segmentation_qa/";
             },},{id: "projects-reliagate",
           title: 'ReliaGate',
-          description: "Reliability routing for low-stakes wearable stress prediction.",
+          description: "When should a wearable device report a stress prediction?",
           section: "Projects",handler: () => {
               window.location.href = "/projects/02_reliagate/";
             },},{id: "projects-resource-efficient-llm-adaptation-for-therapeutic-dialogue",
           title: 'Resource-Efficient LLM Adaptation for Therapeutic Dialogue',
-          description: "Reproducible fine-tuning and structured evaluation under constrained compute.",
+          description: "Comparing the original and fine-tuned Llama 3.1 8B Instruct models on 1,753 held-out Therabot examples.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/03_therapeutic_dialogue_llm/";
             },},{id: "projects-ldaseg",
           title: 'LDASeg',
-          description: "Latent diffusion for ambiguous medical image segmentation.",
+          description: "Dartmouth course research on latent diffusion for ambiguous medical image segmentation.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/04_ldaseg/";
             },},{id: "teachings-data-science-fundamentals",
