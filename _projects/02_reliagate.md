@@ -1,19 +1,19 @@
 ---
 layout: page
 title: ReliaGate
-description: Reliability routing for low-stakes wearable stress prediction.
+description: When should a wearable device report a stress prediction?
 importance: 2
 category: research
 related_publications: true
-status: Accepted
-venue: WellComp 2026
-status_kind: accepted
-question: When should a wearable stress model surface a prediction—and when should it withhold one?
+status: Published
+venue: UbiComp Companion 2026 (WellComp Workshop)
+status_kind: published
+question: Can a model report more stress predictions while reducing errors among the predictions it reports?
 metrics:
   - value: "+10.1 pp"
-    label: coverage
+    label: share reported on UBFC-Phys
   - value: "−5.6 pp"
-    label: accepted risk
+    label: error among reported predictions on UBFC-Phys
   - value: "4"
     label: public datasets
 tags:
@@ -22,61 +22,33 @@ tags:
   - Distribution shift
 research_theme: Selective prediction
 home_featured: true
-home_order: 1
+home_order: 2
 card_size: standard
-card_index: "01"
-follow_on:
-  title: ReliaGate++
-  status: Ongoing follow-on work
-  status_kind: ongoing
-  question: Extending static routing into validation-locked temporal emission control and episode-level reliability auditing.
-  metrics:
-    - label: Cue precision
-    - label: Subject reach
-    - label: Episode coverage
-  tags:
-    - Time series
-    - Reliability
-  card_size: standard
-  card_index: "04"
-  anchor: reliagate-ongoing-follow-on-work
+card_index: "02"
 ---
 
 ## Research question
 
-A wearable stress model can be accurate on average while becoming unreliable for particular participants, signal-quality conditions, or shifted datasets. ReliaGate asks whether a trained predictor should **surface or withhold** each unchanged prediction without retraining the underlying stress model.
+A stress model may be accurate on average yet make frequent errors for particular people. I built ReliaGate to decide when to report a prediction while leaving the prediction itself unchanged.
 
 ## Method
 
-ReliaGate is a post-hoc reliability router that combines:
+I compared two versions of the gate. Both used model confidence, signal quality, and agreement between sensors. One also used distances to training embeddings to measure how closely each example resembled the training data.
 
-- model confidence;
-- signal quality and modality trust;
-- cross-modal agreement;
-- train-standardized atypicality; and
-- train-fitted embedding geometry.
-
-The router is evaluated with subject-disjoint folds, fold-local selection, and paired held-out-subject intervals.
+I evaluated the gates on WESAD, UBFC-Phys, EmpaticaE4Stress, and PhysioNetE4, keeping participants separate across training and testing.
 
 ## Evaluation
 
-I evaluated ReliaGate across WESAD, UBFC-Phys, EmpaticaE4Stress, and PhysioNetE4. On UBFC-Phys, relative to the learned no-geometry routing system, ReliaGate increased coverage by 10.1 percentage points while reducing accepted risk by 5.6 percentage points. WESAD analyses showed that favorable pooled outcomes could coexist with higher median per-subject accepted risk.
+On UBFC-Phys, adding distances increased the share of predictions reported by **10.1 percentage points** and reduced the error rate among reported predictions by **5.6 percentage points**.
 
-## ReliaGate++ (ongoing follow-on work)
-
-I am extending static routing into validation-locked temporal emission control and auditing cue precision, false stress and reassurance, contradiction and flip rates, subject reach, and episode coverage.
+On WESAD, pooled error fell while the median error rate rose among participants who received predictions. The two measures give different weight to participants who receive many predictions.
 
 ## Status and contribution
 
-I led the method development, implementation, evaluation, and manuscript writing as first author. The paper was **accepted at WellComp 2026**, a UbiComp/ISWC 2026 workshop.
+I led the method development, implementation, evaluation, and first-author writing. The WellComp Workshop paper appeared in UbiComp Companion 2026 {% cite moon2026reliagate %}.
 
 ## Paper and reproducibility artifacts
 
-- [arXiv paper](https://arxiv.org/abs/2608.15951)
-- [Authenticated aggregate-only reproduction release](https://github.com/jadenmoon27/reliagate-wellcomp2026)
+The aggregate-only release lets readers check the reported results and trace how they were produced. It excludes raw wearable signals, participant identifiers, per-window predictions, embeddings, and model checkpoints.
 
-The public release supports aggregate verification and provenance review. It
-does not redistribute raw wearable signals, participant identifiers,
-per-window predictions, embeddings, or model checkpoints.
-
-{% cite moon2026reliagate %}
+[Back to Research]({{ '/research/' | relative_url }})

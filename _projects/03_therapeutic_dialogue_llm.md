@@ -1,18 +1,18 @@
 ---
 layout: page
 title: Resource-Efficient LLM Adaptation for Therapeutic Dialogue
-card_title: Therapeutic Dialogue Adaptation
-description: Reproducible fine-tuning and structured evaluation under constrained compute.
+card_title: Therapeutic dialogue adaptation
+description: Comparing the original and fine-tuned Llama 3.1 8B Instruct models on 1,753 held-out Therabot examples.
 importance: 4
 category: research
 related_publications: false
 status: Prior research
-venue: AIM HIGH Lab
+venue: AIM HIGH Lab, Dartmouth College
 status_kind: prior
-question: How can open language models be adapted and evaluated for therapeutic dialogue under constrained compute?
+question: When does a language model lose track of a therapeutic conversation?
 metrics:
   - value: "1,753"
-    label: responses evaluated
+    label: held-out Therabot examples
   - value: "4-bit"
     label: quantization
 tags:
@@ -22,21 +22,21 @@ tags:
 research_theme: Earlier work
 home_featured: false
 card_size: standard
-card_index: "05"
+card_index: "04"
 ---
 
 ## Research question
 
-How can open language models be adapted for therapeutic-dialogue generation while preserving reproducibility and enabling meaningful evaluation under limited compute?
+When does a language model lose track of a therapeutic conversation, and how does fine-tuning change its responses?
 
 ## Approach and contribution
 
-In Dartmouth's AIM HIGH Lab, advised by Prof. Nicholas C. Jacobson, I:
+I built QLoRA training and inference pipelines for Llama 3.1 8B Instruct on AWS SageMaker. I compared the original and fine-tuned models on 1,753 held-out Therabot examples to identify when responses lost track of the conversation.
 
-- fine-tuned LLaMA-3.1-8B-Instruct with LoRA/QLoRA;
-- implemented reproducible training and inference workflows under constrained compute; and
-- evaluated 1,753 generated responses using semantic metrics and structured failure analysis to identify contextual-grounding and off-target-generation errors.
+I conducted this work as an undergraduate researcher in Dartmouth’s AIM HIGH Lab from February to August 2025. Professor Nicholas C. Jacobson advised the project, and Michael V. Heinz supervised my work.
 
 ## Research lesson
 
-The project strengthened my interest in reliability as an evaluation problem: aggregate generation metrics are insufficient without explicit analysis of clinically meaningful error categories and failure modes.
+Comparing individual responses helped me see which details of a conversation the model lost. An average similarity score alone could miss those errors.
+
+[Back to Research]({{ '/research/' | relative_url }})

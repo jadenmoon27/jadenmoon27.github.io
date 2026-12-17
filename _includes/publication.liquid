@@ -1,0 +1,14 @@
+{% assign work = include.work %}
+<article
+  class="jm-publication"
+  {% if work.key == 'moon2026medgemma' %}
+    id="under-review-title"
+  {% endif %}
+>
+  <p class="jm-entry-meta">{{ work.publisher | escape }}</p>
+  <h3>
+    <a href="{{ work.url | escape }}">{{ work.title | escape }}</a>
+  </h3>
+  <p>{{ work.summary | escape | replace_first: 'Jaden Moon', '<strong>Jaden Moon</strong>' }}</p>
+  {% include paper_links.liquid key=work.key %}
+</article>

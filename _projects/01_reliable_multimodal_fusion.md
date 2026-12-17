@@ -1,18 +1,18 @@
 ---
 layout: page
 title: Reliable Multimodal Fusion
-card_title: Multimodal Reliance Diagnostics
-description: Diagnosing whether quality signals actually change multimodal decisions.
+card_title: Quality-aware fusion
+description: How much does shuffling signal quality scores change balanced accuracy on StressID and CMU-MOSEI?
 importance: 1
 category: research
 related_publications: true
-status: Accepted
+status: Published
 venue: INTERSPEECH 2026
-status_kind: accepted
-question: Does a quality-aware fusion model actually use its reliability signals at inference time?
+status_kind: published
+question: Does a fusion model use the signal quality scores it receives?
 metrics:
   - value: "25"
-    label: runs / dataset
+    label: runs per dataset
   - value: "2"
     label: multimodal datasets
 tags:
@@ -21,41 +21,33 @@ tags:
   - Reliability
 research_theme: Reliability diagnostics
 home_featured: true
-home_order: 2
+home_order: 1
 card_size: standard
-card_index: "02"
+card_index: "01"
 ---
 
 ## Research question
 
-Multimodal models often receive quality estimates for audio, video, or physiological signals. A model may appear “quality-aware,” yet still ignore those signals at decision time. This project asks a sharper question: **does changing the alignment between quality and the underlying instance measurably change the model's predictions?**
+A fusion model can use signal quality scores to decide how much weight to give each sensor. Would its accuracy change if each example received another example’s scores?
 
 ## Approach
 
-I developed a leakage-safe intervention diagnostic that:
+I kept the trained models and their inputs fixed and shuffled quality scores across fully observed test examples. This preserved the distribution of scores while breaking the link between each score and its original example.
 
-1. freezes trained experts and fusion parameters;
-2. preserves the marginal distribution of quality values;
-3. shuffles quality scores across held-out examples; and
-4. measures whether model performance changes.
-
-The evaluation covers StressID and CMU-MOSEI with 25 runs per dataset and subject- or video-disjoint splits. Positive controls test whether the diagnostic responds when reliability genuinely tracks expert correctness.
-
-## My contribution
-
-I led the study design, implementation, experimental evaluation, failure analysis, and paper writing as first author and presenting author.
+I ran the test 25 times per dataset, holding out participants on StressID and videos on CMU-MOSEI.
 
 ## Outcome
 
-The work was accepted to INTERSPEECH 2026. Native quality signals produced near-zero performance changes, while positive controls confirmed that the diagnostic detects decision-level reliance when informative reliability signals are present. The result distinguishes nominal quality awareness from actual use of quality at inference time.
+Balanced accuracy barely changed on either dataset. Individual predictions could still have changed if gains on some examples offset losses on others.
+
+On StressID, I also tested control scores designed to identify the correct predictor. Shuffling those scores reduced accuracy, showing that the test could detect reliance on an informative signal in that setting.
+
+## My contribution
+
+I led the study design, implementation, evaluation, and first-author writing. The paper appeared in the proceedings of INTERSPEECH 2026, pp. 3842–3846 {% cite moon2026qualityaware %}.
 
 ## Paper and code
 
-- [arXiv paper](https://arxiv.org/abs/2606.26473)
-- [Public reproduction code](https://github.com/jadenmoon27/quality-aware-fusion-diagnostic)
+The public repository contains the code for the shuffling test. It excludes restricted datasets, raw files, embeddings, participant splits, and paper results.
 
-The repository contains a cleaned public implementation of the diagnostic
-pipeline. Restricted datasets, raw source files, embeddings, subject splits,
-and paper-result artifacts are not redistributed.
-
-{% cite moon2026qualityaware %}
+[Back to Research]({{ '/research/' | relative_url }})

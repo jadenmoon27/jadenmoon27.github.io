@@ -1,55 +1,49 @@
 ---
 layout: page
 title: Radiotherapy Segmentation Quality Assurance
-card_title: Radiotherapy Segmentation QA
-description: Selective review of head-and-neck autosegmentation under asymmetric clinical risk.
+card_title: Radiotherapy contour evaluation
+description: Two studies using public datasets examine how to rank organ outlines and identify cases that require review.
 importance: 3
 category: research
 related_publications: false
-status: Ongoing
-venue: Mayo Clinic
-status_kind: ongoing
-question: How can an AI system identify autosegmentations that require human review under asymmetric clinical risk?
-metrics:
-  - value: "59.4%"
-    label: low-risk coverage
-  - value: "99.91%"
-    label: NPV
-  - value: "0.936"
-    label: AUROC
+status: Two preprints under review
+venue: IEEE ISBI 2027
+status_kind: preprint
+question: How can we compare organ outlines and identify cases that an automated check cannot evaluate?
 tags:
   - Medical imaging
   - Quality assurance
-  - Calibration
+  - Selective review
 research_theme: Selective prediction
-home_featured: true
-home_order: 3
+home_featured: false
 card_size: standard
 card_index: "03"
 ---
 
-## Research question
+## Summer research at Mayo Clinic
 
-Automatic organ-at-risk segmentation can reduce contouring burden in radiation oncology, but deployment requires a reliable way to identify cases that need human review. This project studies **selective review under asymmetric clinical risk**, where missing a poor segmentation is more consequential than sending an acceptable case for review.
+From June to August 2026, I worked with Dr. Wei Liu as a Summer Undergraduate Research Fellow at Mayo Clinic Comprehensive Cancer Center. I built evaluation pipelines for automatically generated organ outlines, keeping patients separate across training and testing.
 
-## Approach
+## Follow-up studies
 
-At Mayo Clinic, I developed a validation-locked selective-review model that combines CT, geometric, segmentation-uncertainty, and native-plan dose-context evidence.
+I worked with Caiwen Jiang, Songlin Zhao, and Dr. Liu on two follow-up studies using public datasets. I led evaluation design, implementation, analysis, and first-author writing.
 
-The supporting pipeline is patient-disjoint and spans 752 cases, 37,228 contour instances, and 5 folds. It uses nnU-Net and SLURM with automated checks for split leakage, provenance, and reproducibility.
+### Ranking organ outlines with MedGemma
 
-## Held-out evaluation
+**Preprint · Under review at IEEE ISBI 2027**
 
-On 3,812 held-out contour instances, the model classified 59.4% as low risk while achieving:
+On held-out HaN-Seg patients, predictors using MedGemma’s final hidden states ranked contours better than those using output probabilities. Without retraining, earlier visual features transferred better than the final states to 120 SegRap2023 patients. Structured image features remained competitive.
 
-- 99.91% negative predictive value;
-- 97.47% sensitivity; and
-- 0.936 AUROC.
+{% include paper_links.liquid key="moon2026medgemma" %}
 
-## My contribution
+### Identifying cases that need review
 
-I built data-auditing and evaluation infrastructure, implemented model and thresholding experiments, analyzed failure modes, and contributed to the scientific framing and manuscript development.
+**Preprint · Under review at IEEE ISBI 2027**
 
-## Status and disclosure
+Missing measurements could let a contour pass without evaluation. On held-out OpenKBP perturbations, an eligibility check routed all 544 such cases to review and preserved all 1,034 evaluable passes. Scores and the threshold stayed fixed.
 
-This is ongoing research advised by Wei Liu, Ph.D., at the Mayo Clinic Comprehensive Cancer Center. Only aggregate results already disclosed in my final public CV are shown here; no patient-level data, protected examples, private paths, or internal clinical artifacts are disclosed.
+{% include paper_links.liquid key="moon2026selectivereview" %}
+
+These computational tests measure discrepancies against reference contours. Clinical safety remains untested.
+
+[Back to Research]({{ '/research/' | relative_url }})

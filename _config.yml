@@ -8,9 +8,7 @@ middle_name: ""
 last_name: Moon
 contact_note: >
   The best way to reach me is via my Dartmouth email.
-description: >
-  Dartmouth computer science student studying reliable multimodal learning,
-  selective prediction, and evaluation under task and observation shift.
+description: Jaden Moon studies reliable multimodal learning for wearable sensing and medical imaging at Dartmouth College.
 footer_text: >
   Built with Jekyll and the al-folio academic theme.
 keywords: "Jaden Moon, Minjae Moon, reliable multimodal learning, selective prediction, multimodal machine learning, time-series machine learning, evaluation, wearable health, medical imaging, Dartmouth College"
@@ -173,6 +171,14 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - AGENTS.md
+  - ANALYTICS.md
+  - CLAUDE.md
+  - QUICKSTART.md
+  - SEO.md
+  - TROUBLESHOOTING.md
+  - assets/html/relativity.html
+  - assets/rendercv/rendercv_output/Albert_Einstein_CV.pdf
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -188,6 +194,7 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _books/the_godfather.md
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -256,8 +263,6 @@ jekyll-archives:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
-  books:
-    enabled: [year, tags, categories] # enables year, tag and category archives (remove if you need to disable one of them).
 
 display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"] # these tags will be displayed on the front page of your blog
 display_categories: ["external-services"] # these categories will be displayed on the front page of your blog
@@ -314,7 +319,6 @@ filtered_bibtex_keywords:
     blog,
     code,
     dimensions,
-    eprint,
     google_scholar_id,
     hal,
     html,

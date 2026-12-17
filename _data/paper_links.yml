@@ -1,0 +1,33 @@
+# Primary URLs and publication details live in cv.sections.Publications, keyed by BibTeX ID.
+moon2026qualityaware:
+  label: Paper
+  short_title: Quality-aware fusion
+  secondary: Code
+  url: https://github.com/jadenmoon27/quality-aware-fusion-diagnostic
+
+moon2026reliagate:
+  label: Paper
+  short_title: ReliaGate
+  secondary: Code
+  url: https://github.com/jadenmoon27/reliagate-wellcomp2026
+
+moon2026gateaudit:
+  label: Paper
+  short_title: Beyond Subject-Wise Splits
+  secondary: Workshop
+  url: https://tai-eval.github.io/papers/
+
+moon2026averaging:
+  label: Preprint
+  short_title: Beyond Arithmetic Averaging
+  secondary: Project page
+  url: /research/beyond-arithmetic-averaging/
+  pdf: https://arxiv.org/pdf/2612.18566
+
+moon2026medgemma:
+  label: Preprint
+  short_title: MedGemma contour ranking
+
+moon2026selectivereview:
+  label: Preprint
+  short_title: Selective-review coverage

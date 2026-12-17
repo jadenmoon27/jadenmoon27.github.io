@@ -1,0 +1,22 @@
+{% assign links = site.data.paper_links[include.key] %}
+{% assign record = site.data.cv.cv.sections.Publications | where: 'key', include.key | first %}
+{% if links and record %}
+  <p class="{% if include.project %}jm-actions{% else %}jm-links{% endif %}">
+    <a
+      {% if include.project %}
+        class="jm-btn jm-btn-primary"
+      {% endif %}
+      href="{{ record.url | escape }}"
+      aria-label="{{ links.label }} for {{ links.short_title | escape }}"
+    >
+      {{- links.label -}}
+    </a>
+    {% if include.project and links.pdf %}
+      <a class="jm-btn" href="{{ links.pdf | escape }}" aria-label="PDF for {{ links.short_title | escape }}">PDF</a>
+    {% elsif links.secondary %}
+      <a href="{{ links.url | relative_url | escape }}" aria-label="{{ links.secondary }} for {{ links.short_title | escape }}">
+        {{- links.secondary -}}
+      </a>
+    {% endif %}
+  </p>
+{% endif %}

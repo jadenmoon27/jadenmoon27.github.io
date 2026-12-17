@@ -1,16 +1,12 @@
 cv:
   name: Jaden (Minjae) Moon
-  label: Computer Science Researcher
+  label: Computer Science Undergraduate, Dartmouth College
   email: jaden.moon.27@dartmouth.edu
-  location: Hanover, NH
-  address:
-    city: Hanover
-    region: New Hampshire
-  image: ""
+  website: https://jadenmoon27.github.io/
   summary: >-
-    Dartmouth computer science student studying reliable machine learning for
-    health, with research in selective prediction, uncertainty quantification,
-    distribution shift, multimodal health sensing, and medical AI.
+    Reliable multimodal learning in wearable sensing and medical imaging.
+    I ask which measurements drive predictions and when a model should
+    report a result, abstain, or collect more data.
 
   social_networks:
     - network: GitHub
@@ -21,220 +17,169 @@ cv:
   sections:
     Education:
       - institution: Dartmouth College
-        location: Hanover, NH
         area: Computer Science
         studyType: B.A.
         start_date: 2023
-        end_date: 2027
-        courses:
-          - Deep Learning
-          - Deep Learning Robustness
-          - Machine Learning
-          - AI Agents
-          - Software Design & Implementation
-          - Linear Algebra
-          - Differential Equations
+        end_date: 2027-06
         highlights:
-          - "**GPA:** 3.92 / 4.00"
-          - "Expected graduation: June 2027."
+          - "Expected graduation: June 2027"
+          - "**GPA:** 3.91/4.00"
+          - "**Honors thesis:** SensorAssess (in progress)"
 
     Publications:
-      - title: "When Does Quality-Aware Multimodal Fusion Matter? A Leakage-Safe Diagnostic for Decision-Level Dependence"
-        publisher: "INTERSPEECH 2026 — Accepted"
+      - key: moon2026qualityaware
+        category: Peer-reviewed publications
+        title: "When Does Quality-Aware Multimodal Fusion Matter? A Leakage-Safe Diagnostic for Decision-Level Dependence"
+        publisher: "INTERSPEECH 2026 · pp. 3842–3846"
         releaseDate: 2026
-        url: https://arxiv.org/abs/2606.26473
-        summary: >-
-          Jaden Moon, Arvind Pillai, and Andrew T. Campbell. First author and
-          presenting author.
+        url: https://www.isca-archive.org/interspeech_2026/moon26b_interspeech.html
+        summary: "Jaden Moon, Arvind Pillai, and Andrew Campbell."
 
-      - title: "ReliaGate: Reliability Routing for Low-Stakes Wearable Stress Prediction"
-        publisher: "WellComp 2026 (UbiComp/ISWC 2026 Workshop) — Accepted"
+      - key: moon2026reliagate
+        category: Peer-reviewed publications
+        title: "ReliaGate: Reliability Routing for Low-Stakes Wearable Stress Prediction"
+        publisher: "UbiComp Companion 2026 (WellComp Workshop)"
         releaseDate: 2026
         url: https://arxiv.org/abs/2608.15951
-        summary: >-
-          Jaden Moon, Yvonne Wu, Arvind Pillai, and Andrew T. Campbell. First
-          author.
+        summary: "Jaden Moon, Yu Wu, Arvind Pillai, and Andrew Campbell."
+
+      - key: moon2026gateaudit
+        category: Non-archival workshop poster
+        title: "Beyond Subject-Wise Splits: Auditing Whether Wearable-Health Evaluations Can Support Their Claims"
+        publisher: "NeurIPS 2026 Trust-AI-Eval Workshop · Sydney, Australia"
+        releaseDate: 2026
+        url: https://openreview.net/forum?id=nfK5CJlXnW
+        summary: "Jaden Moon, Yu Yvonne Wu, and Andrew Campbell."
+
+      - key: moon2026averaging
+        category: Preprints
+        title: "Beyond Arithmetic Averaging: Comparator-Aware Evaluation of Adaptive Routing for Wearable Heart-Rate Estimation"
+        publisher: "Preprint · December 2026"
+        releaseDate: 2026-12
+        url: https://arxiv.org/abs/2612.18566
+        summary: "Jaden Moon, Yu Yvonne Wu, and Andrew T. Campbell."
+
+      - key: moon2026medgemma
+        category: Preprints
+        title: "Supervision-Aware Evaluation of MedGemma for Reference-Assisted Radiotherapy Contour Ranking"
+        publisher: "Under review at IEEE ISBI 2027"
+        releaseDate: 2026
+        url: https://arxiv.org/abs/2611.15370
+        summary: "Jaden Moon, Caiwen Jiang, Songlin Zhao, and Wei Liu."
+
+      - key: moon2026selectivereview
+        category: Preprints
+        title: "Interpreting Selective-Review Coverage for Head-and-Neck Auto-Contours"
+        publisher: "Under review at IEEE ISBI 2027"
+        releaseDate: 2026
+        url: https://arxiv.org/abs/2611.15255
+        summary: "Jaden Moon, Caiwen Jiang, Songlin Zhao, and Wei Liu."
 
     Experience:
       - company: HealthX Lab, Dartmouth College
-        position: James O. Freedman Presidential Scholar
-        location: Hanover, NH
+        position: Undergraduate Researcher
         start_date: 2025-09
         end_date: Present
-        summary: "Advisor: Prof. Andrew T. Campbell"
+        summary: "Advisor: Andrew T. Campbell · Collaborators: Arvind Pillai, Yu Yvonne Wu"
         highlights:
+          - Led study design, implementation, evaluation, and first-author writing.
           - >-
-            **ReliaGate (accepted at WellComp 2026):** Developed a post-hoc reliability router combining
-            confidence, signal quality and modality trust, cross-modal agreement,
-            train-standardized atypicality, and train-fitted embedding geometry
-            to surface or withhold unchanged wearable-stress predictions.
+            **SensorAssess.** Built a benchmark to test whether heart rate and step counts help predict questionnaire
+            responses beyond what question text and data availability alone can explain. Designed tests that hold out
+            participants, question families, or entire questionnaires.
           - >-
-            Evaluated ReliaGate across WESAD, UBFC-Phys, EmpaticaE4Stress, and
-            PhysioNetE4 using subject-disjoint folds, fold-local selection, and
-            paired held-out-subject intervals; on UBFC-Phys, relative to the
-            learned no-geometry routing system, increased coverage by 10.1
-            percentage points and reduced accepted risk by 5.6 percentage points.
-            WESAD analyses showed favorable pooled outcomes could coexist with
-            higher median per-subject accepted risk.
+            **Multimodal fusion.** Shuffled signal quality scores across fully observed test examples with models and
+            inputs fixed. Balanced accuracy barely changed on StressID and CMU-MOSEI. Shuffling control scores that
+            identified the correct predictor reduced accuracy on StressID.
           - >-
-            **ReliaGate++ (ongoing follow-on work):** Extending static routing into
-            validation-locked temporal emission control and auditing cue
-            precision, false stress and reassurance, contradiction and flip
-            rates, subject reach, and episode coverage.
+            **Selective prediction.** Built ReliaGate to decide when to report a stress prediction. On UBFC-Phys, adding
+            distances to training embeddings increased coverage by 10.1 percentage points and lowered error among
+            reported predictions by 5.6 points. On WESAD, pooled error fell while median error rose among
+            participants who received predictions.
           - >-
-            **INTERSPEECH 2026:** Developed a leakage-safe intervention
-            diagnostic that freezes trained experts and fusion parameters while
-            shuffling quality scores across held-out examples to test
-            decision-level reliance. Across StressID and CMU-MOSEI, 25 runs per
-            dataset showed near-zero native performance changes, while positive
-            controls confirmed sensitivity when reliability tracked correctness.
+            **Evaluation design.** Built GateAudit-TS to check target feasibility, participant counts, and statistical power
+            before examining test results. Identified cases where each comparison met its power target but the
+            probability of joint success remained uncertain.
+          - >-
+            **Heart-rate estimation (AID-HR).** On held-out MAIBO participants, the adaptive router reduced error
+            relative to averaging, but fixed fusion reduced it slightly more. A policy selected on training data reduced
+            mean absolute error by 0.135 beats per minute relative to the router.
 
       - company: Mayo Clinic Comprehensive Cancer Center
         position: Summer Undergraduate Research Fellow
-        location: Phoenix, AZ
         start_date: 2026-06
-        end_date: Present
-        summary: "Advisor: Wei Liu, Ph.D."
+        end_date: 2026-08
+        summary: "Advisor: Wei Liu · Collaborators: Caiwen Jiang, Songlin Zhao"
         highlights:
+          - Led evaluation design, implementation, analysis, and first-author writing.
           - >-
-            Developed a validation-locked selective-review model for quality
-            assurance of AI-generated head-and-neck organ contours using CT,
-            geometric, segmentation uncertainty, and native-plan dose-context
-            evidence; classified 59.4% of 3,812 held-out contour instances as low
-            risk at 99.91% NPV, 97.47% sensitivity, and 0.936 AUROC.
+            During the fellowship, I studied radiotherapy contour evaluation. Two follow-up studies used public data.
           - >-
-            Built a patient-disjoint training and evaluation pipeline spanning
-            752 cases, 37,228 contour instances, and 5 folds with nnU-Net and
-            SLURM; added automated checks for split leakage, provenance, and
-            reproducibility.
+            **Radiotherapy contour ranking.** Compared predictors trained on different outputs of a frozen MedGemma
+            model. Final hidden states outperformed output probabilities on held-out HaN-Seg patients. Earlier visual
+            features transferred better than final states to 120 SegRap2023 patients without retraining. Structured
+            image features remained competitive.
+          - >-
+            **Selective review.** Found that missing measurements could let contours pass without evaluation. On
+            held-out OpenKBP perturbations, an eligibility check sent all 544 such cases to review and preserved all
+            1,034 evaluable passes without changing the scores or threshold.
 
       - company: AIM HIGH Lab, Dartmouth College
-        position: Waterhouse Research Award Scholar
-        location: Hanover, NH
+        position: Undergraduate Researcher
         start_date: 2025-02
         end_date: 2025-08
-        summary: "Advisor: Prof. Nicholas C. Jacobson"
+        summary: "Advisor: Nicholas C. Jacobson · Supervisor: Michael V. Heinz"
         highlights:
           - >-
-            Fine-tuned LLaMA-3.1-8B-Instruct with LoRA/QLoRA for
-            therapeutic-dialogue generation and implemented reproducible
-            training and inference workflows under constrained compute.
-          - >-
-            Evaluated 1,753 generated responses using semantic metrics and
-            structured failure analysis to identify contextual grounding and
-            off-target generation errors.
+            **Therapeutic dialogue.** Built QLoRA training and inference pipelines for Llama 3.1 8B Instruct on AWS
+            SageMaker. Compared the original and fine-tuned models on 1,753 held-out Therabot examples to identify
+            when responses lost track of the conversation.
 
     Honors and Awards:
-      - title: Mayo Clinic Summer Undergraduate Research Fellowship (SURF)
+      - title: Honorable Mention, CRA Outstanding Undergraduate Researcher Award
+        date: "2026–2027"
+        awarder: Computing Research Association
+
+      - title: Summer Undergraduate Research Fellowship (SURF)
         date: 2026
         awarder: Mayo Clinic
-        summary: "$6,000 competitive summer research fellowship."
+        summary: Radiotherapy research.
 
-      - title: Passport AI Grant
+      - title: Conference Travel Awards (2)
+        date: 2026
+        awarder: Dartmouth College
+        summary: INTERSPEECH and NeurIPS TAE.
+
+      - title: Citations for Meritorious Performance (2)
+        date: 2026
+        awarder: Dartmouth College
+        summary: Deep Learning Robustness (best final project team) and Deep Learning (class discussion).
+
+      - title: Passport AI Leaders Grant
         date: 2026
         awarder: GoPassport Education
-        summary: "$2,000 external support for Mayo Clinic SURF."
-
-      - title: Best Class Project Citation
-        date: 2026
-        awarder: Deep Learning Robustness (COSC 89.31), Dartmouth College
-        summary: "Winter 2026."
+        summary: Support for Mayo Clinic SURF.
 
       - title: James O. Freedman Presidential Scholar
-        date: 2025
+        date: "2025–2026"
         awarder: Dartmouth College
-        summary: "$3,400 research scholarship."
+        summary: HealthX Lab research.
 
       - title: Waterhouse Research Award
         date: 2025
         awarder: Dartmouth College
-        summary: "$6,700 summer research grant."
-
-      - title: Dean's Honor List
-        date: "2023–2026"
-        awarder: Dartmouth College
-        summary: ""
-
-    Skills:
-      - name: Methods
-        icon: fa-solid fa-chart-line
-        keywords:
-          - Selective prediction
-          - Uncertainty estimation and calibration
-          - Distribution-shift evaluation
-          - Multimodal fusion
-          - Time-series modeling
-          - Representation analysis
-          - Subject- and patient-disjoint evaluation
-
-      - name: ML and Scientific Computing
-        icon: fa-solid fa-code
-        keywords:
-          - Python
-          - PyTorch
-          - scikit-learn
-          - Hugging Face Transformers/PEFT
-          - NumPy
-          - pandas
-          - SciPy
-          - nnU-Net
-
-      - name: Systems and Reproducibility
-        icon: fa-solid fa-server
-        keywords:
-          - Linux
-          - SLURM
-          - Git
-          - AWS
-          - Flask/FastAPI
-          - Experiment automation
-          - Provenance tracking
-          - Reproducible pipelines
-
-      - name: Signals and Data
-        icon: fa-solid fa-heart-pulse
-        keywords:
-          - PPG/BVP
-          - EDA
-          - ECG
-          - Temperature
-          - OpenSMILE
-          - NeuroKit2
-          - BioSPPy
-          - DICOM
-          - NIfTI
-
-    Projects:
-      - name: Local Mental Health Finder
-        url: https://local-mental-health-find-96e8c.web.app/
-        summary: >-
-          Built and evaluated a full-stack therapist-discovery system using
-          symptom-based search and learning-based provider ranking under sparse,
-          noisy inputs. [Code](https://github.com/jadenmoon27/local-mental-health-finder)
+        summary: AIM HIGH Lab summer research.
 
     Leadership and Service:
-      - label: "Republic of Korea Marine Corps (ROKMC) — Sep 2021–Mar 2023"
+      - label: Passport Dartmouth Chapter Initiative — 2026–Present
         details: >-
-          Communications Specialist & Interpreter (Squad Leader), Hwaseong,
-          South Korea. Led a 20-person unit and initiated “Weekly Hour,” a
-          peer-support program designed to identify unspoken distress in a
-          high-stigma environment. Managed headquarters networking
-          infrastructure, resolved 150+ IT support cases monthly, and provided
-          technical interpretation during joint U.S.–ROK exercises.
+          Co-developed a chapter proposal with Dartmouth’s First-Generation Office to connect first-generation
+          students with research mentors, funding, and internships.
 
-      - label: "Dartmouth Tech Consulting Group — Sep 2024–Present"
+      - label: Dartmouth Tech Consulting Group — Sep 2024–Mar 2025
+        details: Led web teams and built scoring and validation tools for BlindClock’s language model rubric.
+
+      - label: Republic of Korea Marine Corps — Sep 2021–Mar 2023
         details: >-
-          Led web-development and digital-strategy projects for campus
-          organizations, delivering production systems under client and timeline
-          constraints.
-
-      - label: "Korean Student Association — Sep 2023–Present"
-        details: >-
-          Organized cultural-exchange events and mentorship programs supporting
-          international students.
-
-    Languages:
-      - name: Korean
-        summary: "Native"
-      - name: English
-        summary: "Full professional proficiency"
+          Led a 20-person squad, served as a communications specialist and interpreter, and started “Weekly Hour,”
+          a recurring forum for peer support.
