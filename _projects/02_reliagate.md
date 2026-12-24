@@ -46,7 +46,7 @@ On WESAD, the overall error rate fell, but the median error rate rose among part
 
 ## Status and contribution
 
-I developed and implemented ReliaGate, evaluated it and led the writing. The WellComp Workshop paper appeared in UbiComp Companion 2026 {% cite moon2026reliagate %}.
+I developed and implemented ReliaGate, evaluated it and led the writing. The WellComp Workshop paper appeared in UbiComp Companion 2026, pp. 2528–2534 {% cite moon2026reliagate %}.
 
 ## Paper and reproducibility artifacts
 
