@@ -25,11 +25,20 @@
       <a href="{{ links.project_url | relative_url }}" aria-label="Project page for {{ links.short_title | escape }}">Project page</a>
     {% endif %}
     {% if page.permalink == '/publications/' %}
-      {% capture bib %}{% bibliography --group_by none --template bib_export --query @*[key={{include.key}}] %}{% endcapture %}
-      {% assign bib = bib | strip_html | strip %}
-      {% if bib != empty %}
+      {% assign bib_page = site.pages | where: 'bibtex_key', include.key | first %}
+      {% if bib_page %}
+        {% assign bib_url = bib_page.url | relative_url %}
+      {% else %}
+        {% capture bib %}{% bibliography --group_by none --template bib_export --query @*[key={{include.key}}] %}{% endcapture %}
+        {% assign bib = bib | strip_html | strip %}
+        {% assign bib_url = '' %}
+        {% if bib != empty %}
+          {% assign bib_url = bib | url_encode | replace: '+', '%20' | prepend: 'data:application/x-bibtex;charset=utf-8,' %}
+        {% endif %}
+      {% endif %}
+      {% if bib_url != empty %}
         <a
-          href="data:application/x-bibtex;charset=utf-8,{{ bib | url_encode | replace: '+', '%20' }}"
+          href="{{ bib_url | escape }}"
           download="{{ include.key }}.bib"
           aria-label="Download BibTeX for {{ links.short_title | escape }}"
           >BibTeX</a
