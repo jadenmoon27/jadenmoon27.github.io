@@ -11,6 +11,9 @@
     >
       {{- links.label -}}
     </a>
+    {% if links.arxiv %}
+      <a href="{{ links.arxiv | escape }}" aria-label="arXiv for {{ links.short_title | escape }}">arXiv</a>
+    {% endif %}
     {% if include.project and links.pdf %}
       <a class="jm-btn" href="{{ links.pdf | escape }}" aria-label="PDF for {{ links.short_title | escape }}">PDF</a>
     {% elsif links.secondary %}
