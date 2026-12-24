@@ -38,9 +38,9 @@ cv:
       - key: moon2026reliagate
         category: Peer-reviewed publications
         title: "ReliaGate: Reliability Routing for Low-Stakes Wearable Stress Prediction"
-        publisher: "UbiComp Companion 2026 (WellComp Workshop)"
+        publisher: "UbiComp Companion 2026 (WellComp Workshop) · pp. 2528–2534"
         releaseDate: 2026
-        url: https://arxiv.org/abs/2608.15951
+        url: https://doi.org/10.1145/3798063.3841770
         summary: "Jaden Moon, Yu Wu, Arvind Pillai, and Andrew Campbell."
 
       - key: moon2026gateaudit

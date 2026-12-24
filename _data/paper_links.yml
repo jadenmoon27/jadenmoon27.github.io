@@ -8,8 +8,9 @@ moon2026qualityaware:
 
 moon2026reliagate:
   project_url: /projects/02_reliagate/
-  label: Paper
+  label: Paper (ACM)
   short_title: ReliaGate
+  arxiv: https://arxiv.org/abs/2608.15951
   secondary: Code
   url: https://github.com/jadenmoon27/reliagate-wellcomp2026
 
